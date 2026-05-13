@@ -44,4 +44,5 @@ Thumbs.db
 
 # 数据库
 *.db
+*.sqlite
 *.sqlite3
