@@ -115,7 +115,7 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/your-username/ctrip-multi-agent-assistant.git
+git clone https://github.com/gdemoni/agent_ctrip_assistant.git
 cd ctrip-multi-agent-assistant
 ```
 
