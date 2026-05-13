@@ -1,0 +1,32 @@
+# Web 框架
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# 配置管理
+dynaconf>=3.2.0
+
+# 数据库
+sqlalchemy>=2.0.0
+
+# LangChain & LangGraph
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0
+langgraph>=0.2.0
+
+# 向量检索 & Embedding
+numpy>=1.26.0
+sentence-transformers>=2.2.0
+
+# 认证
+passlib[bcrypt]>=1.7.4
+python-jose[cryptography]>=3.3.0
+
+# 环境变量
+python-dotenv>=1.0.0
+
+# 联网搜索
+tavily-python>=0.3.0
+
+# Gradio（可选，用于独立的 Web UI 演示）
+# gradio>=4.0.0
