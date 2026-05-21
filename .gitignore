@@ -44,5 +44,7 @@ Thumbs.db
 
 # 数据库
 *.db
-*.sqlite
 *.sqlite3
+# 忽略母版 SQLite（改用 travel2.zip 托管），忽略运行时副本
+ctrip_assistant_backend/travel2.sqlite
+ctrip_assistant_backend/travel_new.sqlite

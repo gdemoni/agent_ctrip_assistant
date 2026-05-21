@@ -1,4 +1,7 @@
 import uuid
+import os
+import sqlite3
+import zipfile
 
 from langchain_core.messages import ToolMessage
 from langgraph.checkpoint.memory import MemorySaver
@@ -16,6 +19,38 @@ from graph_chat.draw_png import draw_graph
 from graph_chat.state import State
 from tools.init_db import update_dates
 from tools.tools_handler import create_tool_node_with_fallback, _print_event
+from tools import db, backup_file
+
+# 自动初始化数据库
+# 优先用本地 Sqlite；没有就从 zip 解压
+zip_path = os.path.join(os.path.dirname(backup_file), 'travel2.zip')
+if not os.path.exists(backup_file):
+    if os.path.exists(zip_path):
+        print(f'[初始化] 正在从 {os.path.basename(zip_path)} 解压种子数据库...')
+        with zipfile.ZipFile(zip_path, 'r') as zf:
+            zf.extractall(os.path.dirname(backup_file))
+        print(f'[初始化] 解压完成')
+    else:
+        print(f'[初始化] ⚠ 找不到种子数据库，请检查 travel2.sqlite 或 travel2.zip')
+
+# 生成运行时库
+if not os.path.exists(db) or os.path.getsize(db) == 0:
+    print(f'[初始化] 正在从种子数据库生成运行时库...')
+    update_dates()
+    print(f'[初始化] 完成 ✓')
+else:
+    try:
+        conn = sqlite3.connect(db)
+        tables = conn.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0]
+        conn.close()
+        if tables == 0:
+            print(f'[初始化] 运行时库为空表，重新生成...')
+            update_dates()
+            print(f'[初始化] 完成 ✓')
+    except Exception:
+        print(f'[初始化] 运行时库损坏，重新生成...')
+        update_dates()
+        print(f'[初始化] 完成 ✓')
 
 # 定义了一个流程图的构建对象
 builder = StateGraph(State)

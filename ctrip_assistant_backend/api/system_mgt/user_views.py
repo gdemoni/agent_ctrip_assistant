@@ -34,6 +34,14 @@ def get_by_id(pk: int, session: Session = Depends(get_db)):
 
 @router.post('/register/', description='创建用户', summary='用户注册', response_model=UserSchema)
 def create(obj_in: CreateOrUpdateUserSchema, session: Session = Depends(get_db)):
+    # 检查用户名是否已存在
+    existing_user = _dao.get_user_by_username(session, obj_in.username)
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f'用户名 "{obj_in.username}" 已存在，请更换用户名后重试'
+        )
+
     if not obj_in.password:
         obj_in.password = str(settings.DEFAULT_PASSWORD)  # 添加用户时：给所有用户一个默认的密码
 
