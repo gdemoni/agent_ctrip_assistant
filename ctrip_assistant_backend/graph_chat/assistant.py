@@ -14,7 +14,7 @@ from tools.car_tools import search_car_rentals, book_car_rental, update_car_rent
 from tools.flights_tools import fetch_user_flight_information, search_flights, update_ticket_to_new_flight, \
     cancel_ticket
 from tools.hotels_tools import search_hotels, book_hotel, update_hotel, cancel_hotel
-from tools.retriever_vector import lookup_policy
+from tools.retriever_advanced import lookup_policy
 from tools.trip_tools import search_trip_recommendations, book_excursion, update_excursion, cancel_excursion
 
 
