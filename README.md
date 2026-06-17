@@ -181,6 +181,4 @@ npm run dev
 酒店助理: [调用 search_hotels] → 展示酒店列表 → 等待选择
 ```
 
-## License
 
-MIT
