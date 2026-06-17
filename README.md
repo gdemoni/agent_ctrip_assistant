@@ -1,5 +1,10 @@
 # Ctrip Multi-Agent Travel Assistant
 
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-LLM%20Framework-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![Pinia](https://img.shields.io/badge/Pinia-State%20Manage-FFD859?style=flat-square&logo=pinia&logoColor=white)
+![MIT License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square)
+
 基于 LangGraph 多智能体架构的携程旅行助手，支持航班查询、酒店预订、租车服务和旅行推荐。
 
 ## 项目简介
