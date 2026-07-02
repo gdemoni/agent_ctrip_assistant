@@ -1,5 +1,6 @@
 # 敏感文件
 .env
+ctrip_assistant_backend/config/development.yml
 
 # 无用目录
 无用/
