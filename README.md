@@ -1,5 +1,14 @@
 # 🛫 携程 AI 旅行助手（Ctrip AI Travel Assistant）
 
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?style=flat-square)
+![LangChain](https://img.shields.io/badge/LangChain-LLM_Framework-3178C6?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Vue3](https://img.shields.io/badge/Vue-3.x-4FC08D?style=flat-square&logo=vue.js&logoColor=white)
+![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-FF6900?style=flat-square)
+![MySQL](https://img.shields.io/badge/DB-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square)
+
 基于 **LangGraph 多 Agent 协同架构** 的智能旅行预订系统，支持航班查改退、酒店预订、租车服务、旅行推荐，集成 **四合一 RAG 检索管线** 实现公司政策精准问答，内置 **人机确认安全机制** 保障敏感操作可控。
 
 ---
@@ -38,6 +47,12 @@
                   │  主助理  │ ← 子助理完成/升级后自动返回
                   └─────────┘
 ```
+
+> 🌐 **[点击查看完整系统架构图](./ctrip_assistant_backend/static/graph8.jpg)**（建议自行生成最新版本：运行 `graph_chat/draw_png.py`）
+>
+> *此处可放置系统架构全景图片，使用 `graph_chat/draw_png.py` 生成后替换下方面链接*
+
+![系统架构图](./ctrip_assistant_backend/static/graph8.jpg)
 
 ### 核心设计理念
 
@@ -361,7 +376,24 @@ python main.py
 
 启动时自动完成数据库初始化（解压 `travel2.zip` → 生成 `travel_new.sqlite`）。
 
-### 4. 使用
+### 4. 启动前端（可选）
+
+> ⚠️ **注意**：前端仅为一个简易 Demo，主要方便参观者快速体验。以下文件可根据需要自行修改：
+> - `src/views/assistant/AssistantView.vue` — 对话界面
+> - `src/services/graph.ts` — API 调用逻辑
+> - `src/stores/chat.ts` — 聊天状态管理
+
+```powershell
+cd ctrip_assistant_fronted
+npm install
+npm run dev
+```
+
+前端默认运行在 `http://localhost:5173`（由 Vite 启动）。
+
+### 5. 通过 Swagger 直接使用
+
+如果不启动前端，也可以直接用 Swagger 文档调试：
 
 1. 打开 Swagger 文档 `http://127.0.0.1:8000/docs`
 2. 右上角 "Authorize" 用已注册账号登录
