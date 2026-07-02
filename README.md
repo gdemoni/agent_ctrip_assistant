@@ -369,7 +369,34 @@ LLM_BASE_URL=https://api.deepseek.com/v1
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
-### 3. 启动后端
+### 3. 配置本地 development.yml
+
+项目提供了脱敏模板 `config/development.example.yml`，复制后填入真实值：
+
+```powershell
+cd config
+copy development.example.yml development.yml
+```
+
+编辑 `development.yml`，修改以下关键配置：
+
+| 配置项 | 说明 |
+|--------|------|
+| `DATABASE.PASSWORD` | MySQL 数据库密码 |
+| `JWT_SECRET_KEY` | JWT 签名密钥（自行生成随机字符串） |
+
+### 4. 准备 MySQL 数据库
+
+项目使用 MySQL 存储用户认证数据（需提前安装 MySQL 并启动）：
+
+```sql
+-- 连接 MySQL 后执行
+CREATE DATABASE IF NOT EXISTS test_db4 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+首次启动时，程序会自动创建 `t_user` 表（由 SQLAlchemy ORM 建表）。
+
+### 5. 启动后端
 
 ```powershell
 cd ctrip_assistant_backend
@@ -380,7 +407,7 @@ python main.py
 
 启动时自动完成数据库初始化（解压 `travel2.zip` → 生成 `travel_new.sqlite`）。
 
-### 4. 启动前端（可选）
+### 6. 启动前端（可选）
 
 > ⚠️ **注意**：前端仅为一个简易 Demo，主要方便参观者快速体验。以下文件可根据需要自行修改：
 > - `src/views/assistant/AssistantView.vue` — 对话界面
@@ -395,7 +422,7 @@ npm run dev
 
 前端默认运行在 `http://localhost:5173`（由 Vite 启动）。
 
-### 5. 通过 Swagger 直接使用
+### 7. 通过 Swagger 直接使用
 
 如果不启动前端，也可以直接用 Swagger 文档调试：
 
