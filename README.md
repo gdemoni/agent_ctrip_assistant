@@ -1,13 +1,17 @@
 # 🛫 携程 AI 旅行助手（Ctrip AI Travel Assistant）
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+
 ![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?style=flat-square)
+
 ![LangChain](https://img.shields.io/badge/LangChain-LLM_Framework-3178C6?style=flat-square)
+
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Vue3](https://img.shields.io/badge/Vue-3.x-4FC08D?style=flat-square&logo=vue.js&logoColor=white)
-![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-FF6900?style=flat-square)
+
 ![MySQL](https://img.shields.io/badge/DB-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+
 ![License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square)
+
 
 基于 **LangGraph 多 Agent 协同架构** 的智能旅行预订系统，支持航班查改退、酒店预订、租车服务、旅行推荐，集成 **四合一 RAG 检索管线** 实现公司政策精准问答，内置 **人机确认安全机制** 保障敏感操作可控。
 
